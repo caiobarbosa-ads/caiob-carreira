@@ -289,7 +289,7 @@ export function CareerPage({ lang }: { lang: Lang }) {
         </section>
       </main>
 
-      <footer className="t-small border-t border-white/[0.08] px-5 py-8 font-normal text-dim sm:px-8">
+      <footer className="t-small border-t border-white/[0.08] px-5 py-8 font-normal text-ash sm:px-8">
         <div className="mx-auto flex max-w-[1180px] flex-col items-center gap-3 text-center sm:flex-row sm:justify-between sm:text-left">
           <p>© {new Date().getFullYear()} Caio Barbosa · caiob.com.br</p>
           <a href={SERVICES_URL} className="inline-flex items-center gap-1 py-2 transition-colors hover:text-white">

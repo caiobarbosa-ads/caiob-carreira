@@ -7,6 +7,7 @@ locals {
     raiz     = "caiob.com.br"
     www      = "www.caiob.com.br"
     servicos = "servicos.caiob.com.br"
+    links    = "links.caiob.com.br"
   }
 }
 

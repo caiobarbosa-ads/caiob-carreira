@@ -1,0 +1,211 @@
+@import 'tailwindcss';
+
+/*
+ * Mesma identidade do caiob: preto, branco e cinzas, selo branco do falcão
+ * no fundo escuro e a Inter Tight em dois pesos (400 e 600).
+ */
+@theme {
+  --color-void: #000000;
+  --color-carbon: #0b0b0c;
+  --color-onyx: #161617;
+  --color-ink: #1d1d1f;
+  --color-dim: #6e6e73;
+  --color-ash: #86868b;
+  --color-mist: #d2d2d7;
+  --color-paper: #f5f5f7;
+
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* o cabeçalho fixo não cobre o título ao pular para uma seção */
+  scroll-padding-top: 5rem;
+  background: var(--color-void);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.011em;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--color-paper);
+  color: var(--color-void);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Escala tipográfica única: nenhum texto usa tamanho fora desta lista */
+.t-display,
+.t-h2,
+.t-h3,
+.t-h4 {
+  font-weight: 600;
+}
+
+.t-display {
+  font-size: clamp(3rem, 1.6rem + 6vw, 6.25rem);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.t-h2 {
+  font-size: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+  letter-spacing: -0.038em;
+  line-height: 1.05;
+}
+
+.t-h3 {
+  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.t-h4 {
+  font-size: 1.3125rem;
+  letter-spacing: -0.018em;
+  line-height: 1.25;
+}
+
+.t-lead {
+  font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.4375rem);
+  letter-spacing: -0.016em;
+  line-height: 1.4;
+}
+
+.t-body {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.t-small {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Botões em pílula, monocromáticos como a marca */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.35rem;
+  border-radius: 999px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition:
+    background-color 0.3s var(--ease-apple),
+    color 0.3s var(--ease-apple),
+    transform 0.3s var(--ease-apple);
+}
+
+.pill:active {
+  transform: scale(0.97);
+}
+
+.pill-light {
+  background: var(--color-paper);
+  color: var(--color-void);
+}
+
+.pill-light:hover {
+  background: #ffffff;
+}
+
+.pill-dark {
+  background: var(--color-ink);
+  color: #ffffff;
+}
+
+.pill-dark:hover {
+  background: #2c2c2e;
+}
+
+/* Link de texto com seta */
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  /* área de toque de 44px sem mexer no layout */
+  padding-block: 0.6rem;
+  margin-block: -0.6rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.more:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 1.2s var(--ease-out-soft) both;
+}
+
+/* Revelação ao rolar, onde o navegador suporta (sem JS) */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 5% entry 40%;
+  }
+}
+
+/* Movimento reduzido: troca o deslocamento por fade em vez de congelar */
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .reveal {
+    animation-name: fade;
+  }
+}

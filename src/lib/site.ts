@@ -1,0 +1,5 @@
+export const SITE_URL = 'https://caiob.com.br'
+export const SERVICES_URL = 'https://servicos.caiob.com.br'
+export const EMAIL = 'caio@caiob.com.br'
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/caiofonsecabarbosa'
+export const GITHUB_URL = 'https://github.com/caiobarbosa-ads'

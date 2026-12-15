@@ -1,0 +1,2 @@
+zone_id   = "<id da zona no Cloudflare>"
+origin_ip = "<IP do servidor>"

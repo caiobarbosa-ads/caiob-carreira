@@ -7,3 +7,10 @@ next-env.d.ts
 !.env.example
 .vercel
 acessos.md
+
+# Terraform: estado, plano e variáveis locais (têm o IP de origem)
+infra/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+infra/terraform.tfvars

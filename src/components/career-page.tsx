@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { content, type Lang } from '@/lib/content'
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, SERVICES_URL, SITE_URL } from '@/lib/site'
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, SERVICES_URL, SOURCE_URL, SITE_URL } from '@/lib/site'
 import { FalconSeal } from './falcon'
 
 // Metadados de cada idioma; a imagem de compartilhamento vem do opengraph-image da pasta.
@@ -292,10 +292,16 @@ export function CareerPage({ lang }: { lang: Lang }) {
       <footer className="t-small border-t border-white/[0.08] px-5 py-8 font-normal text-ash sm:px-8">
         <div className="mx-auto flex max-w-[1180px] flex-col items-center gap-3 text-center sm:flex-row sm:justify-between sm:text-left">
           <p>© {new Date().getFullYear()} Caio Barbosa · caiob.com.br</p>
-          <a href={SERVICES_URL} className="inline-flex items-center gap-1 py-2 transition-colors hover:text-white">
-            servicos.caiob.com.br · {c.footer.services}
-            <ArrowUpRight />
-          </a>
+          <div className="flex flex-col items-center gap-x-6 sm:flex-row">
+            <a href={SOURCE_URL} className="inline-flex items-center gap-1 py-2 transition-colors hover:text-white">
+              {c.footer.source}
+              <ArrowUpRight />
+            </a>
+            <a href={SERVICES_URL} className="inline-flex items-center gap-1 py-2 transition-colors hover:text-white">
+              servicos.caiob.com.br · {c.footer.services}
+              <ArrowUpRight />
+            </a>
+          </div>
         </div>
       </footer>
 

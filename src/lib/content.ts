@@ -36,7 +36,7 @@ export type Content = {
     langs: string[]
   }
   contact: { title: string; text: string; email: string }
-  footer: { services: string }
+  footer: { services: string; source: string }
   ogLines: [string, string]
 }
 
@@ -148,7 +148,7 @@ export const content: Record<Lang, Content> = {
       text: 'Para oportunidades, projetos de infraestrutura ou uma troca de ideias, escreva para o meu e-mail ou me chame no LinkedIn.',
       email: 'Enviar e-mail',
     },
-    footer: { services: 'Sites, sistemas e apps sob medida' },
+    footer: { services: 'Sites, sistemas e apps sob medida', source: 'Código-fonte deste site' },
     ogLines: ['Infraestrutura · SRE', 'Platform Engineering'],
   },
 
@@ -256,7 +256,7 @@ export const content: Record<Lang, Content> = {
       text: 'For opportunities, infrastructure projects or just to exchange ideas, send me an email or reach out on LinkedIn.',
       email: 'Send email',
     },
-    footer: { services: 'Custom websites, systems and apps (in Portuguese)' },
+    footer: { services: 'Custom websites, systems and apps (in Portuguese)', source: 'Source code of this site' },
     ogLines: ['Infrastructure · SRE', 'Platform Engineering'],
   },
 }
